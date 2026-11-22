@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->unsignedInteger('duration');
             $table->decimal('fee', 8, 2);
             $table->enum('difficulty', ['Easy', 'Medium', 'Hard']);
