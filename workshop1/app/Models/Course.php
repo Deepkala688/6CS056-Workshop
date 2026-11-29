@@ -13,6 +13,7 @@ class Course extends Model
         'fee',
         'difficulty',
         'is_active',
+        'user_id',
     ];
 
     protected $casts = [
@@ -20,4 +21,10 @@ class Course extends Model
         'fee' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+
+    // A course belongs to one user
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
