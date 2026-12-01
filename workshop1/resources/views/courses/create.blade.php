@@ -3,7 +3,11 @@
 
 @section('content')
     <h1 class="h3 mb-3">Add Course</h1>
-    <form action="{{ route('courses.store') }}" method="POST">
-        @include('courses._form')
-    </form>
+   <form action="{{ route('courses.store') }}" method="POST">
+    @csrf
+
+    @include('courses._form', [
+        'buttonText' => 'Create Course'
+    ])
+</form>
 @endsection

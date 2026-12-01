@@ -55,17 +55,17 @@ class CourseController extends Controller
 
     // Store new course
     public function store(Request $request)
-    {
-        $data = $request->validate($this->rules());
+{
+    $data = $request->validate($this->rules());
 
-        $data['is_active'] = $request->boolean('is_active');
+    $data['is_active'] = $request->boolean('is_active');
 
-        // Assign course to logged-in user
-        $request->user()->courses()->create($data);
+    $request->user()->courses()->create($data);
 
-        return redirect()->route('courses.index')
-            ->with('success', 'Course created successfully.');
-    }
+    return redirect()
+        ->route('courses.index')
+        ->with('success', 'Course created successfully.');
+}
 
     // Display one course
     public function show(Course $course)

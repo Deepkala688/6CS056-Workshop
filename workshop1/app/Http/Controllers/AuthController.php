@@ -17,27 +17,22 @@ class AuthController extends Controller
 
     // Handle login form submission
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        if (Auth::attempt($credentials)) {
-
-            // Regenerate session after successful login
-            $request->session()->regenerate();
-
-            return redirect()->intended(route('courses.index'))
-                ->with('success', 'Login successful!');
-        }
-
-        return back()
-            ->withErrors([
-                'email' => 'The provided credentials do not match our records.',
-            ])
-            ->onlyInput('email');
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        
+        return redirect()->intended(route('courses.index'));
     }
+
+    return back()->withErrors([
+        'email' => 'The provided credentials do not match our records.',
+    ])->onlyInput('email');
+}
 
     // Display registration form
     public function showRegister()
