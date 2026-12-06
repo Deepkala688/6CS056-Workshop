@@ -47,6 +47,38 @@ class CourseController extends Controller
         return view('courses.index', compact('courses'));
     }
 
+    // Search courses
+public function search(Request $request)
+{
+    // Get search term
+    $search = $request->input('search', '');
+
+    // Get logged-in user
+    $user = $request->user();
+
+    // Build query based on user role
+    if ($user->role === 'admin') {
+
+        // Admin can search all courses
+        $query = Course::query();
+
+    } else {
+
+        // Normal users can search only their courses
+        $query = $user->courses();
+
+    }
+
+    // Search courses by name
+    $query->where('name', 'LIKE', '%' . $search . '%');
+
+    // Get matching courses
+    $courses = $query->latest()->get();
+
+    // Return JSON response
+    return response()->json($courses);
+}
+
     // Display create form
     public function create()
     {
