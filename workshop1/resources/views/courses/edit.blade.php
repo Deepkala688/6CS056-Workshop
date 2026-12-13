@@ -1,14 +1,17 @@
+
 @extends('layouts.app')
+
 @section('title', 'Edit Course')
 
 @section('content')
-    <h1 class="h3 mb-3">Edit Course</h1>
-    <form action="{{ route('courses.update', $course->id) }}" method="POST">
-    @csrf
-    @method('PUT')
+<div class="mx-auto max-w-3xl">
+    <h1 class="mb-6 text-2xl font-bold text-gray-900">Edit Course</h1>
 
-    @include('courses._form', [
-        'buttonText' => 'Update Course'
-    ])
-</form>
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <form action="{{ route('courses.update', $course->id) }}" method="POST">
+            @method('PUT')
+            @include('courses._form')
+        </form>
+    </div>
+</div>
 @endsection
